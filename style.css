@@ -1,0 +1,147 @@
+:root {
+  --bg: #f1f5fb;
+  --ink: #1d2a38;
+  --panel: #ffffff;
+  --line: #d4dde9;
+  --accent: #0176ff;
+  --accent-strong: #0254b5;
+  --start: #00b06d;
+  --end: #ef476f;
+  --wall: #1f2f45;
+  --visited: #a8d2ff;
+  --path: #ffd166;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Sora", "Segoe UI", Tahoma, sans-serif;
+  background: radial-gradient(circle at 10% 15%, #e6f4ff, transparent 45%), var(--bg);
+  color: var(--ink);
+}
+
+.shell {
+  width: min(95vw, 1120px);
+  margin: 1.4rem auto;
+  padding: 1.2rem;
+  background: var(--panel);
+  border: 1px solid #dde5f1;
+  border-radius: 18px;
+  box-shadow: 0 14px 34px rgba(12, 31, 61, 0.12);
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.2rem, 2vw, 1.8rem);
+}
+
+p {
+  margin-top: 0.4rem;
+  color: #5d7088;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 1rem 0 0.8rem;
+}
+
+.mode-group,
+.action-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+button {
+  border: 1px solid #bdcae0;
+  background: #f8fbff;
+  color: #1d2a38;
+  border-radius: 10px;
+  padding: 0.55rem 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  border-color: #8ea9d4;
+}
+
+button.active,
+button.run {
+  color: #fff;
+  border-color: var(--accent);
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+}
+
+#status {
+  min-height: 1.25rem;
+  font-size: 0.92rem;
+  color: #40607e;
+  margin-bottom: 0.7rem;
+}
+
+#grid {
+  --cols: 40;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  gap: 2px;
+  background: #d7e2f2;
+  border: 1px solid #cad5e8;
+  border-radius: 12px;
+  padding: 6px;
+  user-select: none;
+}
+
+.cell {
+  aspect-ratio: 1 / 1;
+  border-radius: 3px;
+  background: #ffffff;
+}
+
+.cell.wall {
+  background: var(--wall);
+}
+
+.cell.start {
+  background: var(--start);
+}
+
+.cell.end {
+  background: var(--end);
+}
+
+.cell.visited {
+  background: var(--visited);
+}
+
+.cell.path {
+  background: var(--path);
+}
+
+.legend {
+  margin-top: 0.85rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  color: #526983;
+  font-size: 0.85rem;
+}
+
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.legend .cell {
+  width: 0.95rem;
+  aspect-ratio: 1 / 1;
+}
